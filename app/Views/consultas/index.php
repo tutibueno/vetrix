@@ -254,7 +254,7 @@
                         showConfirmButton: false,
                         timer: 2500
                     });
-                    //carregarListaConsultas();
+                    carregarListaConsultas();
                     // Atualiza o calendário
                     if (calendarConsulta) {
                         calendarConsulta.refetchEvents();
@@ -305,7 +305,7 @@
                                 timer: 2000
                             });
                             $('#modalGlobal').modal('hide');
-                            //carregarAgendamentos();
+                            carregarListaConsultas();
                             // Atualiza o calendário
                             if (calendarConsulta) {
                                 calendarConsulta.refetchEvents();
@@ -323,6 +323,23 @@
 
 
     });
+
+    // Abre o formulário de edição no modal
+    function editarConsulta(id) {
+        $('#modalGlobalContent').html('<div class="text-center p-4"><i class="fas fa-spinner fa-spin"></i> Carregando...</div>');
+        $('#modalGlobal').modal('show');
+        $.get('<?= base_url("consultas/edit") ?>/' + id, function(html) {
+            $('#modalGlobalContent').html(html);
+        }).fail(function() {
+            $('#modalGlobal').modal('hide');
+            Swal.fire('Erro', 'Não foi possível carregar a consulta.', 'error');
+        });
+    }
+
+    // Recarrega apenas os cartões da aba "Lista de Consultas"
+    function carregarListaConsultas() {
+        $('#lista').load('<?= site_url("consultas") ?> #lista > *');
+    }
 
     function novaConsulta() {
         let dt = new Date();
