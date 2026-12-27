@@ -69,7 +69,7 @@ class Consultas extends BaseController
             ->join('pets', 'pets.id = consultas.pet_id')
             ->where('consultas.id', $id)
             ->first();
-        $veterinarios = $this->vetModel->findAll();
+        $veterinarios = $this->vetModel->listarParaSelecao($consulta['veterinario_id'] ?? null);
         return view('consultas/_form', [
             'consulta' => $consulta,
             'veterinarios' => $veterinarios

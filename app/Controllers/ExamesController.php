@@ -110,7 +110,7 @@ class ExamesController extends BaseController
         $exame['motivos'] = $this->motivoModel->where('solicitacao_id', $id)->findAll();
 
         $pet = $this->petModel->find($exame['pet_id']);
-        $veterinarios = $this->veterinarioModel->findAll();
+        $veterinarios = $this->veterinarioModel->listarParaSelecao($exame['veterinario_id']);
 
         return view('exames/_form', [
             'pet' => $pet,
@@ -220,7 +220,7 @@ class ExamesController extends BaseController
         $cliente = $clienteModel->find($pet['cliente_id']);
 
         // Buscar o veterinário
-        $veterinario = $this->veterinarioModel->find($solicitacao['veterinario_id']);
+        $veterinario = $this->veterinarioModel->withDeleted()->find($solicitacao['veterinario_id']);
 
         // Buscar exames vinculados
         $exames = $this->exameModel

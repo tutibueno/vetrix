@@ -36,7 +36,7 @@ class Confirma extends PublicBaseController
 
         $pet = $this->petModel->find($consulta['pet_id']);
         $cliente = $this->clientModel->find($pet['cliente_id']);
-        $veterinario = $this->vetModel->find($consulta['veterinario_id']);
+        $veterinario = $this->vetModel->withDeleted()->find($consulta['veterinario_id']);
 
         $consulta['tutor_nome'] = $cliente['nome'];
         $consulta['pet_nome'] = $pet['nome'];
