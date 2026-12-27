@@ -125,7 +125,7 @@ class Prescricoes extends Controller
             'prescricao' => $prescricao,
             'medicamentos' => $medicamentos,
             'pets' => $this->getPetById($prescricao['pet_id']),
-            'veterinarios' => $this->getVeterinarios(),
+            'veterinarios' => $this->getVeterinarios($prescricao['veterinario_id']),
         ]);
     }
 
@@ -207,9 +207,9 @@ class Prescricoes extends Controller
         return model('PetModel')->find($id);
     }
 
-    private function getVeterinarios()
+    private function getVeterinarios($veterinarioAtualId = null)
     {
-        return model('VeterinarioModel')->findAll();
+        return model('VeterinarioModel')->listarParaSelecao($veterinarioAtualId);
     }
 
     public function imprimir($id)
@@ -250,7 +250,7 @@ class Prescricoes extends Controller
         $cliente = $clienteModel->find($pet['cliente_id']);
 
         // Buscar veterinário
-        $veterinario = $veterinarioModel->find($prescricao['veterinario_id']);
+        $veterinario = $veterinarioModel->withDeleted()->find($prescricao['veterinario_id']);
 
         // Buscar medicamentos e agrupar por via
         $medicamentos = $medicamentoModel
@@ -322,7 +322,7 @@ class Prescricoes extends Controller
         $cliente = $clienteModel->find($pet['cliente_id']);
 
         // Buscar veterinário
-        $veterinario = $veterinarioModel->find($prescricao['veterinario_id']);
+        $veterinario = $veterinarioModel->withDeleted()->find($prescricao['veterinario_id']);
 
         // Buscar medicamentos e agrupar por via
         $medicamentos = $medicamentoModel

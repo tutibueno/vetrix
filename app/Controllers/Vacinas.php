@@ -52,7 +52,7 @@ class Vacinas extends BaseController
             'action' => site_url('vacinas/update/' . $id),
             'vacina' => $vacina,
             'pet_id' => $vacina['pet_id'],
-            'veterinarios' => $veterinarioModel->findAll()
+            'veterinarios' => $veterinarioModel->listarParaSelecao($vacina['veterinario_id'])
         ]);
     }
 

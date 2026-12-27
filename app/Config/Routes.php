@@ -83,6 +83,7 @@ $routes->group('veterinarios', ['filter' => 'auth'], function ($routes) {
     $routes->get('edit/(:num)', 'Veterinarios::edit/$1');
     $routes->post('update/(:num)', 'Veterinarios::update/$1');
     $routes->get('delete/(:num)', 'Veterinarios::delete/$1');
+    $routes->post('reativar/(:num)', 'Veterinarios::reativar/$1');
 });
 
 // Rotas para Prescricoes CRUD

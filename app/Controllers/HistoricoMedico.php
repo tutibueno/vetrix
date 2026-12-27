@@ -90,7 +90,7 @@ class HistoricoMedico extends BaseController
             throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound("Histórico médico não encontrado.");
         }
 
-        $veterinarios = $this->veterinarioModel->findAll();
+        $veterinarios = $this->veterinarioModel->listarParaSelecao($historico['veterinario_id']);
 
         return view('historico_medico/_form', [
             'action' => site_url('historico_medico/update/' . $id),

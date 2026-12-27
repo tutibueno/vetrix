@@ -138,7 +138,7 @@ class Cirurgias extends BaseController
             'pet'      => $this->petModel->find($cirurgia['pet_id'])
         ];
 
-        $data['veterinarios'] = $this->vetModel->findAll();
+        $data['veterinarios'] = $this->vetModel->listarParaSelecao($cirurgia['veterinario_id']);
 
         return view('cirurgias/edit', $data);
     }
