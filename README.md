@@ -1,46 +1,57 @@
-![alt text](https://github.com/tutibueno/vetrix/blob/dev/public/logotipo_conceitual.png?raw=true)
+<p align="center">
+  <img src="public/logotipo_conceitual.png" alt="Vetrix" width="320">
+</p>
 
-# 🐾 Vetrix - Sistema de Gestão para Clínica Veterinária
+# 🐾 Vetrix: sistema gratuito para clínicas veterinárias
 
-Sistema de código aberto desenvolvido em PHP com CodeIgniter 4 para gestão de clínicas veterinárias. Ideal para profissionais da saúde animal que buscam organização, eficiência e controle da rotina clínica.
+Sistema web de código aberto, em português, para organizar a rotina da clínica: agenda, prontuário, receitas, vacinas, exames, cirurgias e banho e tosa. Feito em PHP com CodeIgniter 4, roda no XAMPP ou em uma hospedagem comum com PHP e MySQL.
 
-Link para a versão do sistema funcionando: https://rnbtecnologia.com.br/vetrix
+> **English:** Vetrix is a free, open-source veterinary clinic management system (appointments, medical records, prescriptions, vaccines, lab requests, surgeries and grooming), built with PHP, CodeIgniter 4 and MySQL. The interface is in Brazilian Portuguese.
 
-- Usuário: admin
-- Senha: 123456
+## 🔗 Demonstração
 
----
+**https://rnbtecnologia.com.br/vetrix** (usuário `admin`, senha `123456`)
+
+⚠️ O acesso é público. Não cadastre dados reais.
+
+## 🖼️ Telas
+
+| Painel | Agenda de consultas |
+|---|---|
+| ![Painel com indicadores e gráfico](docs/painel.png) | ![Calendário de consultas](docs/consultas.png) |
+
+| Ficha do pet | Receita para impressão |
+|---|---|
+| ![Ficha do pet](docs/ficha-pet.png) | ![Receita pronta para imprimir](docs/receita.png) |
+
+*Os dados das imagens são fictícios.*
 
 ## 🚀 Funcionalidades
 
-- Cadastro de clientes e pacientes (pets)
-- Histórico clínico dos animais com ficha completa
-- Controle de aplicação de vacinas
-- Controle de Atendimentos
-- Controle de prescrições com impressão das prescrições
-- Controle de solicitação de exames com impressão das solicitaçoes
-- Agendamento de consultas
-- Controle de serviços como banho e tosa.
-- Sistema multi-usuários
+- **Clientes e pets:** cadastro de tutores e pacientes, com ficha completa e histórico de peso
+- **Consultas:** agenda em calendário, com página para o tutor confirmar ou cancelar
+- **Prontuário:** histórico de atendimentos, vacinas e cirurgias
+- **Receitas:** simples e de controle especial, prontas para imprimir
+- **Exames:** solicitação com impressão
+- **Banho e tosa:** serviços e agendamentos
+- **Veterinários:** desativação e reativação sem perder o histórico
+- **Usuários:** perfis de administrador, veterinário e recepcionista
 
-Roadmap:
+### Próximos passos
 
 - Controle financeiro da clínica
 - Prescrição digital com QR Code
-- Sistema de envio de mensagens e marketing para os clientes
+- Envio de mensagens e marketing para os clientes
 
+## 🛠️ Tecnologias
 
+PHP 8.1+, CodeIgniter 4, MySQL ou MariaDB, Bootstrap, jQuery e AdminLTE.
 
-🛠️ Tecnologias Utilizadas
-- PHP 8+
-- CodeIgniter 4
-- MySQL
-- Bootstrap
-- jQuery
-- AdminLTE 
+## 📦 Instalação
 
-📦 Instalação
-- Clone o repositório:
+Você precisa de PHP 8.1 ou superior (com as extensões `intl`, `mbstring` e `mysqli`), Composer, MySQL ou MariaDB e Apache com `mod_rewrite`. O XAMPP já traz PHP, MariaDB e Apache.
+
+**1. Baixe o projeto** na pasta do servidor (no XAMPP, `htdocs`):
 
 ```bash
 git clone https://github.com/tutibueno/vetrix.git
@@ -48,147 +59,72 @@ cd vetrix
 composer install
 ```
 
-- Crie um banco de dados MySQL (collation utf8mb4_generial_ci recomendada)
-- Configure o ambiente: Renomeie o arquivo env para .env e configure o banco de dados:
+**2. Crie um banco de dados** com a collation `utf8mb4_general_ci`.
 
-```pgsql
+**3. Configure o ambiente:** copie o arquivo `env` para `.env` e ajuste os valores:
+
+```ini
+app.baseURL = 'http://localhost/vetrix/'
+
 database.default.hostname = localhost
 database.default.database = sua_base
 database.default.username = seu_usuario
 database.default.password = sua_senha
 database.default.DBDriver = MySQLi
+database.default.port = 3306
 ```
 
-🗄️ Migrações e Seeds
-
-Crie as tabelas com as migrations:
+**4. Crie as tabelas e os usuários de teste:**
 
 ```bash
 php spark migrate
-```
-
-
-### 👥 Usuários de Teste
-
-Existe um seed que cria usuários para cada perfil do sistema:
-
-```bash
 php spark db:seed UserSeeder
 ```
 
-Administrador
+Se quiser uma lista de medicamentos de exemplo, rode também `php spark db:seed MedicamentosSeeder`.
 
-Usuario: admin
-Senha: 123456
+**5. Acesse** http://localhost/vetrix e entre com um destes usuários:
 
-Veterinário
+| Perfil | Usuário | Senha |
+|---|---|---|
+| Administrador | `admin` | `123456` |
+| Veterinário | `vet` | `123456` |
+| Recepcionista | `recepcao` | `123456` |
 
-Usuario: veterinario
-Senha: 123456
+### 🔒 Antes de usar na internet
 
-Recepcionista
+- Troque as senhas dos usuários de teste.
+- No `.env`, use `CI_ENVIRONMENT = production` e ajuste `app.baseURL` para o seu domínio.
+- Confirme que `https://seudominio.com.br/vetrix/.env` **não** abre no navegador. O `.htaccess` do projeto bloqueia esse acesso no Apache. Em outros servidores, como o Nginx, configure o bloqueio manualmente.
+- Faça backup do banco com frequência.
 
-Usuario: recepcao
-Senha: 123456
+## 🗑️ Limpeza de sessões
 
-⚠️ Altere as senhas em produção!
+As sessões ficam na tabela `ci_sessions` e não expiram sozinhas. Para remover as que têm mais de 30 dias:
 
-
-- Inicie o servidor local:
 ```bash
-php spark serve
-```
-⚠️
-Obs.: Caso ocorram problemas pelo php spark serve, utilize o um servidor Apache, por exemplo, Xampp.
-
-O sistema ficará disponível em:
-👉 http://localhost:8080
-
-Caso esteja hospedando o sistema ou executando pelo Xampp, altere o arquivo /app/Config/App.php conforme sua necessidade:
-
-```php
-public string $baseURL = 'https://seudominio.com.br/vetrix/';
-```
-
-ou para o Xampp:
-
-```php
-public string $baseURL = 'http://localhost/vetrix/';
-```
-
-👥 Contribuições
-Contribuições são muito bem-vindas! Sinta-se à vontade para abrir issues, sugerir melhorias ou enviar pull requests.
-
-📄 Licença
-Este projeto está licenciado sob a MIT License. Veja o arquivo LICENSE para mais detalhes.
-
-📣 Contato
-Desenvolvido por Reginaldo Bueno
-📧 Email: tuti.bueno@gmail.com
-🐾 Instagram: @tuti.bueno
-
-
----
-
-🗑️ Limpeza de Sessões no Banco de Dados
-
-Este projeto usa sessions armazenadas no banco (ci_sessions).
-Como a configuração está com sessionExpiration = 0 (expiração infinita), as sessões antigas não expiram automaticamente.
-Para evitar que a tabela cresça indefinidamente, criamos um comando customizado no CodeIgniter para limpeza periódica.
-
-🔹 Executar manualmente
-
-No terminal, dentro do diretório do projeto:
-
-```bash 
 php spark session:cleanup
 ```
 
+Para usar outro prazo, informe o número de dias, como em `php spark session:cleanup 7`. No Linux, dá para agendar no cron, por exemplo todo domingo às 3h:
 
-👉 Por padrão, remove sessões com mais de 30 dias.
+```cron
+0 3 * * 0 /usr/bin/php /var/www/vetrix/spark session:cleanup 30
+```
 
-Se quiser um período diferente, passe o número de dias como argumento.
-Exemplo: para limpar sessões mais antigas que 7 dias:
+## 👥 Como contribuir
 
+Encontrou um erro ou tem uma ideia? Abra uma [issue](https://github.com/tutibueno/vetrix/issues) ou envie um pull request. Relatos de quem trabalha em clínica veterinária também ajudam muito.
 
-<pre> php spark session:cleanup 7 </pre>
+⭐ Se o Vetrix for útil para você, deixe uma estrela no repositório. Isso ajuda outras clínicas a encontrar o projeto.
 
-🔹 Agendamento automático (cron job no Linux)
+## 📄 Licença
 
-Você pode agendar a execução automática no cron.
-Para editar o cron:
+Distribuído sob a licença MIT. Veja o arquivo [LICENSE](LICENSE).
 
-<pre> crontab -e </pre>
+## 📣 Contato
 
-E adicionar, por exemplo, para rodar todo domingo às 3h da manhã:
+Desenvolvido por **Reginaldo Bueno**
 
-<pre>  0 3 * * 0 /usr/bin/php /var/www/seuprojeto/spark session:cleanup 30 >> /var/www/seuprojeto/writable/logs/session_cleanup.log 2>&1
-  </pre>
-
-
-Isso vai:
-
-Executar o comando session:cleanup
-
-Manter somente sessões com até 30 dias
-
-Registrar logs em writable/logs/session_cleanup.log
-
-🔹 Boas práticas
-
-Ajuste o número de dias conforme sua necessidade.
-
-Se sua aplicação tiver muito tráfego, agende a limpeza com frequência maior (ex.: diariamente).
-
-Para bancos muito grandes, considere criar índices na coluna timestamp da tabela ci_sessions para acelerar a exclusão.
-
-
-## 🖼️ Capturas de Tela
-
-> 
-
-```markdown
-![Tela de login](caminho/para/imagem-login.png)
-![Dashboard](caminho/para/imagem-dashboard.png)
-
-
+- E-mail: tuti.bueno@gmail.com
+- Instagram: [@tuti.bueno](https://instagram.com/tuti.bueno)
