@@ -1,3 +1,6 @@
+# Bloqueia arquivos e pastas ocultos (.env, .git etc.)
+RedirectMatch 404 "/\.(?!well-known(/|$))"
+
 # Disable directory browsing
 Options -Indexes
 
